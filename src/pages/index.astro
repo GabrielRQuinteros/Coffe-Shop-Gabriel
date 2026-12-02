@@ -1,16 +1,23 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../configs/site';
+import Hero from '../components/home/Hero.astro';
+import FeatureStrip from '../components/home/FeatureStrip.astro';
+import FeaturedProducts from '../components/home/FeaturedProducts.astro';
+import Subscription from '../components/home/Subscription.astro';
+import About from '../components/home/About.astro';
+import Reviews from '../components/home/Reviews.astro';
+import Location from '../components/home/Location.astro';
+import Newsletter from '../components/home/Newsletter.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <Hero layout={site.heroLayout} />
+  <FeatureStrip />
+  <FeaturedProducts />
+  <Subscription />
+  <About />
+  <Reviews />
+  <Location />
+  <Newsletter />
+</BaseLayout>

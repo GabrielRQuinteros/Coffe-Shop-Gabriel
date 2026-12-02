@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+
+  --color-espresso: #1a1715;
+  --color-cream: #f4e9da;
+  --color-paper: #faf2e6;
+  --color-sand: #e8d5b5;
+  --color-ink: #2b1d14;
+  --color-roast: #5c3a21;
+  --color-roast-muted: #6e5846;
+  --color-caramel: #c8894a;
+  --color-caramel-light: #d89a5b;
+  --color-caramel-dark: #b57a3e;
+  --color-placeholder: #8a7563;
+}
+
+/* Contenedor de página: ancho máximo + padding lateral fluido */
+@utility container-page {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+/* Padding vertical estándar de las secciones */
+@utility section-y {
+  padding-block: clamp(64px, 8vw, 112px);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-serif text-ink antialiased;
+  }
+  a {
+    color: var(--color-roast);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--color-caramel);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-caramel);
+    outline-offset: 2px;
+  }
+  input::placeholder {
+    color: var(--color-placeholder);
+  }
+  ::selection {
+    @apply bg-caramel text-espresso;
+  }
+}

@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { Tone } from '../../types';
+
+type Props = (HTMLAttributes<'a'> & HTMLAttributes<'button'>) & {
+  variant?: 'primary' | 'outline';
+  /** Superficie donde va el botón: cambia el hover y los colores del outline. */
+  tone?: Tone;
+  size?: 'sm' | 'md';
+  href?: string;
+};
+
+const { variant = 'primary', tone = 'dark', size = 'md', href, class: className, ...rest } = Astro.props;
+
+const variants = {
+  primary: {
+    dark: 'bg-caramel font-semibold text-espresso hover:bg-caramel-light hover:text-espresso',
+    light: 'bg-caramel font-semibold text-espresso hover:bg-caramel-dark hover:text-espresso',
+  },
+  outline: {
+    dark: 'border border-sand/40 text-cream hover:border-caramel hover:text-cream',
+    light: 'border border-roast text-roast hover:bg-sand hover:text-ink',
+  },
+};
+
+const sizes = {
+  sm: 'px-5 py-3 text-sm',
+  md: 'px-7 py-[15px] text-[15px]',
+};
+
+const classes = [
+  'inline-block cursor-pointer rounded-md text-center no-underline transition-colors',
+  variants[variant][tone],
+  sizes[size],
+  className,
+];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class:list={classes} {...rest}>
+      <slot />
+    </button>
+  )
+}

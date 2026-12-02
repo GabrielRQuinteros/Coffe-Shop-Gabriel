@@ -1,0 +1,9 @@
+---
+import { site } from '../../configs/site';
+import { formatPrice } from '../../utils/format';
+---
+
+<div class="bg-roast px-5 py-[9px] text-center text-[13px] tracking-[0.02em] text-cream">
+  Envío gratis en compras desde <strong class="font-semibold text-sand">{formatPrice(site.freeShippingFrom)}</strong>
+  · Tostamos todas las semanas en {site.location.neighborhood}
+</div>

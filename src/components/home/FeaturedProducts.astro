@@ -1,0 +1,17 @@
+---
+import { featuredProducts } from '../../configs/products';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ProductCard from './ProductCard.astro';
+---
+
+<section id="tienda" class="scroll-mt-20 bg-cream">
+  <div class="container-page section-y">
+    <div class="mb-11 flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading eyebrow="LOS MÁS PEDIDOS">Cafés destacados</SectionHeading>
+      <a href="#" class="text-[15px]">Ver toda la tienda →</a>
+    </div>
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-7">
+      {featuredProducts.map((product) => <ProductCard product={product} />)}
+    </div>
+  </div>
+</section>

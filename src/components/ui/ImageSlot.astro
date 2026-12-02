@@ -1,0 +1,41 @@
+---
+/**
+ * Imagen que llena su contenedor. Si todavía no hay foto (`src` vacío),
+ * muestra un placeholder con la descripción de la foto que va ahí.
+ */
+interface Props {
+  src?: string;
+  alt: string;
+  /** Descripción de la foto pendiente. */
+  placeholder?: string;
+  rounded?: boolean;
+  eager?: boolean;
+  class?: string;
+}
+
+const { src, alt, placeholder, rounded = true, eager = false, class: className } = Astro.props;
+---
+
+{
+  src ? (
+    <img
+      src={src}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      class:list={['absolute inset-0 size-full object-cover', rounded && 'rounded-md', className]}
+    />
+  ) : (
+    <div
+      role="img"
+      aria-label={alt}
+      class:list={[
+        'absolute inset-0 grid place-items-center bg-[repeating-linear-gradient(135deg,rgba(92,58,33,0.08)_0_12px,rgba(92,58,33,0.03)_12px_24px)] p-6 text-center text-[13px] text-placeholder italic',
+        rounded && 'rounded-md',
+        className,
+      ]}
+    >
+      {placeholder ?? alt}
+    </div>
+  )
+}

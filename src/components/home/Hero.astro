@@ -1,0 +1,64 @@
+---
+import type { HeroLayout } from '../../types';
+import { site } from '../../configs/site';
+import Button from '../ui/Button.astro';
+import ImageSlot from '../ui/ImageSlot.astro';
+
+interface Props {
+  layout?: HeroLayout;
+}
+
+const { layout = 'split' } = Astro.props;
+
+const eyebrow = `CAFÉ DE ESPECIALIDAD · ${site.location.neighborhood.toUpperCase()}`;
+const image = {
+  src: '/images/hero-latte.webp',
+  alt: 'Latte con arte en espuma en una taza negra sobre una mesa de nogal',
+};
+const titleClass =
+  'mb-[26px] font-display text-[clamp(44px,6.2vw,84px)] leading-[0.98] font-normal tracking-[-0.02em] text-balance';
+---
+
+{
+  layout === 'split' ? (
+    <section class="bg-espresso text-cream">
+      <div class="container-page grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-[clamp(36px,5vw,72px)] pt-[clamp(40px,7vw,96px)] pb-[clamp(48px,7vw,104px)]">
+        <div>
+          <p class="mb-[22px] text-xs tracking-[0.28em] text-caramel">{eyebrow}</p>
+          <h1 class={titleClass}>
+            El placer de tomarte, <em class="text-sand">un buen café</em>
+          </h1>
+          <p class="mb-[34px] max-w-[30em] text-[17px] leading-[1.65] text-pretty text-sand">
+            Tostamos en el barrio, en tandas chicas, y te lo mandamos a tu casa recién hecho. O pasá a buscarlo y
+            quedate a tomar uno.
+          </p>
+          <div class="flex flex-wrap gap-3.5">
+            <Button href="#tienda">Comprar café</Button>
+            <Button href="#local" variant="outline" class="px-[26px]">
+              Visitar el local
+            </Button>
+          </div>
+        </div>
+        <div class="aspect-4/5 max-h-[620px] rounded-[10px] border border-sand/20 p-2">
+          <div class="relative size-full">
+            <ImageSlot {...image} eager />
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="relative flex min-h-[640px] items-end bg-espresso text-cream">
+      <ImageSlot {...image} rounded={false} eager />
+      <div class="pointer-events-none absolute inset-0 bg-linear-to-r from-espresso/92 via-espresso/60 to-espresso/10" />
+      <div class="container-page relative py-[clamp(48px,8vw,110px)]">
+        <div class="max-w-[620px]">
+          <p class="mb-[22px] text-xs tracking-[0.28em] text-caramel">{eyebrow}</p>
+          <h1 class={titleClass}>
+            El placer de tomarte, <em class="text-sand">un buen café</em>
+          </h1>
+          <Button href="#tienda">Comprar café</Button>
+        </div>
+      </div>
+    </section>
+  )
+}

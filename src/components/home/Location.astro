@@ -1,0 +1,56 @@
+---
+import { site } from '../../configs/site';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import ImageSlot from '../ui/ImageSlot.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const { location } = site;
+---
+
+<section id="local" class="scroll-mt-20 bg-cream">
+  <div class="container-page section-y">
+    <SectionHeading eyebrow="VENÍ A VISITARNOS" class="mb-11">El local</SectionHeading>
+
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] items-stretch gap-7">
+      <div class="flex flex-col gap-6">
+        <div class="aspect-4/3 rounded-[10px] border border-sand bg-paper p-2">
+          <div class="relative size-full">
+            <ImageSlot alt={`Frente del local de ${site.fullName}`} placeholder="Foto: frente o interior del local" />
+          </div>
+        </div>
+
+        <div class="grid gap-5">
+          <div class="flex gap-3.5">
+            <Icon name="pin" size={22} strokeWidth={1.5} class="mt-0.5 text-roast" />
+            <address class="text-base leading-[1.55] not-italic">
+              <strong class="font-semibold">{location.address}</strong><br />
+              {location.neighborhood}, {location.region}
+            </address>
+          </div>
+          <div class="flex gap-3.5">
+            <Icon name="clock" size={22} strokeWidth={1.5} class="mt-0.5 text-roast" />
+            <p class="m-0 text-base leading-[1.55]">
+              <strong class="font-semibold">{location.hours.days}</strong>{' '}{location.hours.time}
+            </p>
+          </div>
+          <div class="mt-1 flex flex-wrap gap-3">
+            <Button href={location.directionsUrl} target="_blank" rel="noopener" tone="light" size="sm">
+              Cómo llegar
+            </Button>
+            <Button href="#" variant="outline" tone="light" size="sm">Ver menú del local</Button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex min-h-[420px] rounded-[10px] border border-sand bg-paper p-2">
+        <iframe
+          title={`Mapa: ${location.address}, ${location.neighborhood}`}
+          src={location.embedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="w-full flex-1 rounded-md border-0 sepia-25 saturate-85"></iframe>
+      </div>
+    </div>
+  </div>
+</section>

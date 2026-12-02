@@ -1,0 +1,31 @@
+---
+import Button from '../ui/Button.astro';
+---
+
+<section class="bg-roast text-cream">
+  <div class="mx-auto max-w-[900px] px-[clamp(20px,4vw,48px)] py-[clamp(56px,7vw,88px)] text-center">
+    <h2 class="mt-0 mb-3 font-display text-[clamp(34px,4vw,50px)] leading-[1.05] font-normal">
+      10% off en tu primera compra
+    </h2>
+    <p class="mt-0 mb-[30px] text-base text-sand">
+      Sumate al newsletter y enterate primero de los cafés nuevos y las tandas especiales.
+    </p>
+    <form data-newsletter class="mx-auto flex max-w-[520px] flex-wrap gap-2.5">
+      <input
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder="Tu email"
+        aria-label="Tu email"
+        class="min-h-[50px] flex-[1_1_240px] rounded-md border border-sand/40 bg-cream px-[18px] font-serif text-[15px] text-ink"
+      />
+      <Button type="submit" class="min-h-[50px] px-[26px] py-0">Quiero mi 10%</Button>
+    </form>
+    <p data-newsletter-status role="status" class="mt-4 mb-0 min-h-[1.5em] text-sm text-sand"></p>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/newsletter';
+</script>

@@ -1,0 +1,60 @@
+---
+import { footerColumns, legalLinks, paymentMethods, site } from '../../configs/site';
+import Logo from '../ui/Logo.astro';
+
+const year = new Date().getFullYear();
+const { location } = site;
+---
+
+<footer class="mt-auto bg-espresso text-sand">
+  <div class="container-page pt-[72px] pb-8">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-10 border-b border-sand/15 pb-12">
+      <div class="min-w-0 sm:col-span-2">
+        <Logo size="lg" />
+        <p class="mt-5 mb-0 max-w-[26em] text-sm leading-relaxed">
+          {location.address}, {location.neighborhood}.<br />
+          {location.hours.days} {location.hours.time}.
+        </p>
+      </div>
+
+      {
+        footerColumns.map((column) => (
+          <nav aria-label={column.title} class="flex flex-col gap-2.5 text-sm">
+            <p class="m-0 mb-1 text-xs tracking-[0.2em] text-caramel">{column.title}</p>
+            {column.links.map((link) => (
+              <a href={link.href} class="text-sand no-underline transition-colors hover:text-caramel">
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-6 border-b border-sand/15 py-7">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="mr-1.5 text-xs tracking-[0.15em]">PAGÁ CON</span>
+        {paymentMethods.map((method) => <span class="rounded border border-sand/30 px-2.5 py-[5px] text-xs">{method}</span>)}
+      </div>
+      <a
+        href="#"
+        class="rounded-md border-[1.5px] border-caramel px-5 py-[11px] text-sm font-semibold text-cream no-underline transition-colors hover:bg-caramel hover:text-espresso"
+      >
+        Botón de arrepentimiento
+      </a>
+    </div>
+
+    <div class="flex flex-wrap justify-between gap-4 pt-6 text-[13px]">
+      <span>© {year} {site.fullName} · {location.neighborhood}, Buenos Aires</span>
+      <div class="flex flex-wrap gap-5">
+        {
+          legalLinks.map((link) => (
+            <a href={link.href} class="text-sand hover:text-caramel">
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</footer>
