@@ -13,7 +13,7 @@ const sample = featuredProducts.find((p) => p.id === sampleProductId) ?? feature
     class="container-page section-y grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] items-center gap-[clamp(36px,5vw,72px)]"
   >
     <div>
-      <SectionHeading eyebrow="SUSCRIPCIÓN" tone="dark" class="mb-[18px]">
+      <SectionHeading class="mb-6">
         Café fresco en tu puerta, <em class="text-sand">sin acordarte de pedirlo</em>
       </SectionHeading>
       <p class="m-0 max-w-[30em] text-base leading-[1.65] text-pretty text-sand">
@@ -22,25 +22,25 @@ const sample = featuredProducts.find((p) => p.id === sampleProductId) ?? feature
       </p>
     </div>
 
-    <form class="rounded-xl border border-sand/20 p-[clamp(24px,3vw,36px)]">
-      <fieldset class="m-0 mb-[22px] grid grid-cols-2 gap-3 border-0 p-0">
+    <form>
+      <fieldset class="m-0 mb-5 grid grid-cols-2 gap-3 border-0 p-0">
         <legend class="sr-only">Frecuencia de envío</legend>
         {
           plans.map((plan, i) => (
-            <label class="cursor-pointer rounded-lg border border-sand/25 p-[18px] transition-colors hover:border-caramel/70 has-checked:border-[1.5px] has-checked:border-caramel has-checked:bg-caramel/10 has-focus-visible:outline-2 has-focus-visible:outline-caramel">
+            <label class="cursor-pointer rounded-lg border border-sand/25 p-[18px] transition-colors hover:border-caramel/70 has-checked:border-caramel has-checked:bg-caramel/10 has-focus-visible:outline-2 has-focus-visible:outline-caramel">
               <input type="radio" name="frequency" value={plan.days} checked={i === 0} class="sr-only" />
               <span class="block font-display text-[40px] leading-none">{plan.days} días</span>
-              <span class="mt-1.5 block text-[13px] text-sand">{plan.description}</span>
+              <span class="mt-1.5 block text-sm text-balance text-sand">{plan.description}</span>
             </label>
           ))
         }
       </fieldset>
 
       <div class="flex items-baseline justify-between border-t border-sand/20 py-4 text-sm text-sand">
-        <span>{sample.name} · {sample.weight}</span>
+        <span>{sample.name}, {sample.weight}</span>
         <span>
           <s class="opacity-70">{formatPrice(sample.price)}</s>
-          <strong class="ml-1.5 font-display text-[26px] font-semibold text-caramel">
+          <strong class="ml-1.5 font-display text-[28px] font-semibold text-caramel">
             {formatPrice(applyDiscount(sample.price, discountPercent))}
           </strong>
         </span>

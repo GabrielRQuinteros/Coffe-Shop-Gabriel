@@ -14,7 +14,7 @@
   --color-caramel: #c8894a;
   --color-caramel-light: #d89a5b;
   --color-caramel-dark: #b57a3e;
-  --color-placeholder: #8a7563;
+  --color-placeholder: #75604f;
 }
 
 /* Contenedor de página: ancho máximo + padding lateral fluido */
@@ -27,26 +27,48 @@
 
 /* Padding vertical estándar de las secciones */
 @utility section-y {
-  padding-block: clamp(64px, 8vw, 112px);
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+/* Link de texto suelto (no dentro de un párrafo) */
+@utility text-link {
+  display: inline-block;
+  padding-block: 4px;
+  font-size: 16px;
+  text-decoration: underline 1px var(--color-caramel);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 150ms;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scrollbar-color: var(--color-roast) var(--color-cream);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
-    @apply bg-cream font-serif text-ink antialiased;
+    @apply bg-cream font-serif text-ink lining-nums antialiased;
+    caret-color: var(--color-caramel);
   }
   a {
     color: var(--color-roast);
     text-underline-offset: 3px;
   }
   a:hover {
-    color: var(--color-caramel);
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-caramel);
+    outline: 2px solid var(--color-roast);
     outline-offset: 2px;
+  }
+  :is(.bg-espresso, .bg-roast) :focus-visible {
+    outline-color: var(--color-caramel);
   }
   input::placeholder {
     color: var(--color-placeholder);

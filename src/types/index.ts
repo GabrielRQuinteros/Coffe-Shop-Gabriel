@@ -9,9 +9,6 @@ export type IconName =
   | 'search'
   | 'user'
   | 'bag'
-  | 'truck'
-  | 'flame'
-  | 'card'
   | 'pin'
   | 'clock'
   | 'star';
@@ -27,7 +24,6 @@ export interface FooterColumn {
 }
 
 export interface Feature {
-  icon: IconName;
   title: string;
   detail: string;
 }

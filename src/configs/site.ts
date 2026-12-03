@@ -26,20 +26,20 @@ export const site = {
 export const mainNav: NavLink[] = [
   { label: 'Tienda', href: '#tienda' },
   { label: 'Nosotros', href: '#nosotros' },
-  { label: 'Menú', href: '#local' },
+  { label: 'Menú', href: '#tienda' },
   { label: 'Contacto', href: '#local' },
 ];
 
 export const features: Feature[] = [
-  { icon: 'truck', title: 'Envío a todo el país', detail: 'Gratis desde $30.000' },
-  { icon: 'flame', title: 'Tostado semanal', detail: 'Siempre fresco' },
-  { icon: 'card', title: 'Pagá en cuotas', detail: 'Mercado Pago y tarjetas' },
-  { icon: 'pin', title: 'Retiro en el local', detail: address },
+  { title: 'Envío a todo el país', detail: 'Gratis desde $30.000' },
+  { title: 'Tostado semanal', detail: 'Siempre fresco' },
+  { title: 'Pagá en cuotas', detail: 'Mercado Pago y tarjetas' },
+  { title: 'Retiro en el local', detail: address },
 ];
 
 export const footerColumns: FooterColumn[] = [
   {
-    title: 'TIENDA',
+    title: 'Tienda',
     links: [
       { label: 'Café en grano', href: '#' },
       { label: 'Café molido', href: '#' },
@@ -48,7 +48,7 @@ export const footerColumns: FooterColumn[] = [
     ],
   },
   {
-    title: 'AYUDA',
+    title: 'Ayuda',
     links: [
       { label: 'Envíos', href: '#' },
       { label: 'Cambios y devoluciones', href: '#' },
@@ -57,7 +57,7 @@ export const footerColumns: FooterColumn[] = [
     ],
   },
   {
-    title: 'SEGUINOS',
+    title: 'Seguinos',
     links: [
       { label: 'Instagram', href: '#' },
       { label: 'WhatsApp', href: '#' },

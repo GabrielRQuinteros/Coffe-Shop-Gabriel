@@ -1,19 +1,14 @@
 ---
 import { features } from '../../configs/site';
-import Icon from '../ui/Icon.astro';
 ---
 
 <section aria-label="Beneficios" class="border-b border-sand bg-cream">
-  <ul class="container-page m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-8 gap-y-5 py-[26px]">
+  <ul class="container-page m-0 grid list-none grid-cols-2 gap-x-6 gap-y-5 py-7 lg:grid-cols-4">
     {
       features.map((feature) => (
-        <li class="flex items-center gap-3.5">
-          <Icon name={feature.icon} size={26} strokeWidth={1.4} class="text-roast" />
-          <p class="m-0 text-sm leading-snug">
-            <strong class="font-semibold">{feature.title}</strong>
-            <br />
-            <span class="text-roast">{feature.detail}</span>
-          </p>
+        <li class="text-sm leading-normal">
+          <strong class="block font-semibold">{feature.title}</strong>
+          <span class="text-roast">{feature.detail}</span>
         </li>
       ))
     }

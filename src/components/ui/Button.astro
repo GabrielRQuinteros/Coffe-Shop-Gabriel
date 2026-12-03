@@ -10,26 +10,26 @@ type Props = (HTMLAttributes<'a'> & HTMLAttributes<'button'>) & {
   href?: string;
 };
 
-const { variant = 'primary', tone = 'dark', size = 'md', href, class: className, ...rest } = Astro.props;
+const { variant = 'primary', tone = 'dark', size = 'md', href, type = 'button', class: className, ...rest } = Astro.props;
 
 const variants = {
   primary: {
-    dark: 'bg-caramel font-semibold text-espresso hover:bg-caramel-light hover:text-espresso',
-    light: 'bg-caramel font-semibold text-espresso hover:bg-caramel-dark hover:text-espresso',
+    dark: 'border-transparent bg-caramel font-semibold text-espresso hover:bg-caramel-light hover:text-espresso',
+    light: 'border-transparent bg-caramel font-semibold text-espresso hover:bg-caramel-dark hover:text-espresso',
   },
   outline: {
-    dark: 'border border-sand/40 text-cream hover:border-caramel hover:text-cream',
-    light: 'border border-roast text-roast hover:bg-sand hover:text-ink',
+    dark: 'border-sand/40 text-cream hover:border-caramel hover:text-cream',
+    light: 'border-roast text-roast hover:bg-sand hover:text-ink',
   },
 };
 
 const sizes = {
   sm: 'px-5 py-3 text-sm',
-  md: 'px-7 py-[15px] text-[15px]',
+  md: 'px-7 py-3.5 text-base',
 };
 
 const classes = [
-  'inline-block cursor-pointer rounded-md text-center no-underline transition-colors',
+  'inline-block cursor-pointer rounded-md border text-center no-underline transition-colors',
   variants[variant][tone],
   sizes[size],
   className,
@@ -42,7 +42,7 @@ const classes = [
       <slot />
     </a>
   ) : (
-    <button type="button" class:list={classes} {...rest}>
+    <button type={type as 'button' | 'submit' | 'reset'} class:list={classes} {...rest}>
       <slot />
     </button>
   )
