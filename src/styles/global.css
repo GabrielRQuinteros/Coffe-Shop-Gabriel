@@ -15,6 +15,8 @@
   --color-caramel-light: #d89a5b;
   --color-caramel-dark: #b57a3e;
   --color-placeholder: #75604f;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 /* Contenedor de página: ancho máximo + padding lateral fluido */
@@ -40,6 +42,35 @@
   transition: text-decoration-color 150ms;
   &:hover {
     text-decoration-color: currentColor;
+  }
+}
+
+/* Foto del hero: al abrir la página, la luz entra desde la ventana (arriba a la derecha).
+   La máscara solo existe mientras dura la animación; la foto nunca queda oculta. */
+@utility light-in {
+  animation: light-in 800ms ease-out backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: light-fade 300ms ease-out backwards;
+  }
+}
+
+@keyframes light-in {
+  from,
+  to {
+    mask-image: linear-gradient(to bottom left, black 34%, rgb(0 0 0 / 0.3) 66%);
+    mask-size: 300% 300%;
+  }
+  from {
+    mask-position: 0% 100%;
+  }
+  to {
+    mask-position: 100% 0%;
+  }
+}
+
+@keyframes light-fade {
+  from {
+    opacity: 0.5;
   }
 }
 

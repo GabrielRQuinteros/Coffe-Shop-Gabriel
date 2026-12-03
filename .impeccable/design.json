@@ -213,8 +213,8 @@
       },
       {
         "name": "card-lift",
-        "value": "transform translateY(-3px), border-color; 200ms cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "Único desplazamiento del sistema: hover de la tarjeta de producto."
+        "value": "translate 0 -3px, border-color; 200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover de la tarjeta de producto: se mueve la superficie, el article queda quieto."
       },
       {
         "name": "smooth-scroll",
@@ -361,7 +361,7 @@
       },
       {
         "name": "The Movimiento Mínimo Rule",
-        "body": "El único desplazamiento es el hover de la tarjeta de producto: sube 3px y el borde pasa a caramelo en 200ms. El resto de los estados son cambios de color con `transition-colors`.",
+        "body": "Se mueve la luz, no las cosas. El único momento autoral es la foto del hero, que se ilumina desde su ventana al abrir la página (800ms, una vez). Las confirmaciones se revelan de izquierda a derecha: \"Agregar\" se tuesta de caramelo a tueste y el borde del carrito se enciende. Los únicos desplazamientos son el hover de la tarjeta de producto (sube 3px, borde caramelo, 200ms) y el contador que se abre en el carrito con el primer producto. El resto de los estados son cambios de color con `transition-colors`. Sin apariciones al hacer scroll.",
         "section": "elevation"
       }
     ],

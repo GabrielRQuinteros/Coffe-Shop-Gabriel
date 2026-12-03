@@ -214,7 +214,7 @@ El sistema es plano. No hay `box-shadow` en ningún componente. La profundidad s
 ### Named Rules
 **The Plano y Enmarcado Rule.** Las superficies no flotan. Si algo necesita separarse del fondo, se enmarca (borde arena + inset de papel) o cambia de tono; nunca se le agrega sombra.
 
-**The Movimiento Mínimo Rule.** El único desplazamiento es el hover de la tarjeta de producto: sube 3px y el borde pasa a caramelo en 200ms. El resto de los estados son cambios de color con `transition-colors`.
+**The Movimiento Mínimo Rule.** Se mueve la luz, no las cosas. El único momento autoral es la foto del hero, que se ilumina desde su ventana al abrir la página (800ms, una vez). Las confirmaciones se revelan de izquierda a derecha: "Agregar" se tuesta de caramelo a tueste y el borde del carrito se enciende. Los únicos desplazamientos son el hover de la tarjeta de producto (sube 3px, borde caramelo, 200ms) y el contador que se abre en el carrito con el primer producto. El resto de los estados son cambios de color con `transition-colors`. Sin apariciones al hacer scroll.
 
 ## Shapes
 

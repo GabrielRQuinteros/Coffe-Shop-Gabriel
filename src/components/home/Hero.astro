@@ -13,6 +13,7 @@ const { layout = 'split' } = Astro.props;
 const image = {
   src: '/images/hero-latte.webp',
   alt: 'Latte con arte en espuma en una taza negra sobre una mesa de nogal',
+  class: 'light-in',
 };
 const titleClass =
   'mb-6 font-display text-[clamp(44px,6.2vw,84px)] leading-[0.98] font-normal tracking-[-0.02em] text-balance';
@@ -59,3 +60,15 @@ const titleClass =
     </section>
   )
 }
+
+<script is:inline>
+  // La luz espera a la foto: si todavía no cargó, la animación queda pausada en su primer cuadro.
+  (() => {
+    const photo = document.querySelector('.light-in');
+    if (!photo || photo.complete) return;
+    const play = () => (photo.style.animationPlayState = '');
+    photo.style.animationPlayState = 'paused';
+    photo.addEventListener('load', play, { once: true });
+    photo.addEventListener('error', play, { once: true });
+  })();
+</script>

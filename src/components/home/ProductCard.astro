@@ -11,55 +11,86 @@ interface Props {
 const { product } = Astro.props;
 ---
 
-<article
-  class="flex flex-col rounded-[10px] border border-sand bg-paper p-2.5 transition-[border-color,transform] duration-200 motion-safe:hover:-translate-y-[3px] hover:border-caramel"
->
-  <div class="relative aspect-square overflow-hidden rounded-md">
-    <ImageSlot
-      src={product.image}
-      alt={`Paquete de café ${product.name}`}
-      placeholder={`Foto: paquete ${product.name}`}
-    />
-    {
-      product.badge && (
-        <span class="pointer-events-none absolute top-2.5 left-2.5 rounded-full bg-espresso px-2.5 py-[5px] text-xs tracking-[0.08em] text-sand">
-          {product.badge}
-        </span>
-      )
-    }
-  </div>
-
-  <div class="flex flex-1 flex-col px-2.5 pt-4 pb-2.5">
-    <h3 class="m-0 font-display text-[28px] leading-[1.05] font-medium">{product.name}</h3>
-    <p class="mt-1.5 mb-0 text-sm text-roast italic">Notas de {product.notes}</p>
-
-    <div class="mt-4 flex items-center justify-between gap-3 text-sm text-roast-muted">
-      <span>Tueste {product.roast}</span>
-      <div class="flex gap-1" role="img" aria-label={`Intensidad ${product.intensity} de 5`}>
-        {
-          intensityScale(product.intensity).map((on) => (
-            <span class:list={['h-1 w-[18px] rounded-sm', on ? 'bg-roast' : 'bg-sand']} />
-          ))
-        }
-      </div>
+{/* El article queda quieto y se mueve la superficie: así el hover no parpadea en el borde. */}
+<article class="group flex">
+  <div
+    class="flex min-w-0 flex-1 flex-col rounded-[10px] border border-sand bg-paper p-2.5 transition-[border-color,translate] duration-200 group-hover:border-caramel motion-safe:group-hover:-translate-y-[3px]"
+  >
+    <div class="relative aspect-square overflow-hidden rounded-md">
+      <ImageSlot
+        src={product.image}
+        alt={`Paquete de café ${product.name}`}
+        placeholder={`Foto: paquete ${product.name}`}
+      />
+      {
+        product.badge && (
+          <span class="pointer-events-none absolute top-2.5 left-2.5 rounded-full bg-espresso px-2.5 py-[5px] text-xs tracking-[0.08em] text-sand">
+            {product.badge}
+          </span>
+        )
+      }
     </div>
 
-    <div class="mt-auto flex items-center justify-between gap-3 pt-5">
-      <div>
-        <p class="m-0 font-display text-[28px] leading-none font-semibold text-roast lining-nums tabular-nums">
-          {formatPrice(product.price)}
-        </p>
-        <p class="mt-1 mb-0 text-xs text-roast-muted">{product.weight}</p>
+    <div class="flex flex-1 flex-col px-2.5 pt-4 pb-2.5">
+      <h3 class="m-0 font-display text-[28px] leading-[1.05] font-medium">{product.name}</h3>
+      <p class="mt-1.5 mb-0 text-sm text-roast italic">Notas de {product.notes}</p>
+
+      <div class="mt-4 flex items-center justify-between gap-3 text-sm text-roast-muted">
+        <span>Tueste {product.roast}</span>
+        <div class="flex gap-1" role="img" aria-label={`Intensidad ${product.intensity} de 5`}>
+          {
+            intensityScale(product.intensity).map((on) => (
+              <span class:list={['h-1 w-[18px] rounded-sm', on ? 'bg-roast' : 'bg-sand']} />
+            ))
+          }
+        </div>
       </div>
-      <Button
-        tone="light"
-        size="sm"
-        data-add-to-cart
-        data-product-id={product.id}
-        aria-label={`Agregar ${product.name} al carrito`}
-      >
-        Agregar
-      </Button>
+
+      <div class="mt-auto flex items-center justify-between gap-3 pt-5">
+        <div>
+          <p class="m-0 font-display text-[28px] leading-none font-semibold text-roast lining-nums tabular-nums">
+            {formatPrice(product.price)}
+          </p>
+          <p class="mt-1 mb-0 text-xs text-roast-muted">{product.weight}</p>
+        </div>
+        <Button
+          tone="light"
+          size="sm"
+          class="relative"
+          data-add-to-cart
+          data-product-id={product.id}
+          aria-label={`Agregar ${product.name} al carrito`}
+        >
+          Agregar
+          <span class="added" aria-hidden="true">Agregado</span>
+        </Button>
+      </div>
     </div>
   </div>
 </article>
+
+<style>
+  /* El botón se tuesta: de caramelo a tueste, de izquierda a derecha. Lo activa cart.ts. */
+  .added {
+    position: absolute;
+    inset: -1px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: var(--color-roast);
+    color: var(--color-cream);
+    /* -1px: el recorte pasa el borde para que no asome una línea caramelo. */
+    clip-path: inset(-1px 100% -1px -1px);
+    transition: clip-path 200ms var(--ease-out-quart);
+  }
+  :global([data-added]) > .added {
+    clip-path: inset(-1px);
+    transition-duration: 300ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .added,
+    :global([data-added]) > .added {
+      transition: none;
+    }
+  }
+</style>
