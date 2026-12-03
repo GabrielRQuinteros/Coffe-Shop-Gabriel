@@ -10,13 +10,13 @@ const { location } = site;
 
 <section id="local" class="scroll-mt-20 bg-cream">
   <div class="container-page section-y">
-    <SectionHeading eyebrow="VENÍ A VISITARNOS" class="mb-11">El local</SectionHeading>
+    <SectionHeading class="mb-10">El local</SectionHeading>
 
     <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] items-stretch gap-7">
       <div class="flex flex-col gap-6">
         <div class="aspect-4/3 rounded-[10px] border border-sand bg-paper p-2">
           <div class="relative size-full">
-            <ImageSlot alt={`Frente del local de ${site.fullName}`} placeholder="Foto: frente o interior del local" />
+            <ImageSlot src="/images/location-local.webp" alt={`Interior del local de ${site.fullName}`} />
           </div>
         </div>
 
@@ -38,7 +38,7 @@ const { location } = site;
             <Button href={location.directionsUrl} target="_blank" rel="noopener" tone="light" size="sm">
               Cómo llegar
             </Button>
-            <Button href="#" variant="outline" tone="light" size="sm">Ver menú del local</Button>
+            <Button href="#tienda" variant="outline" tone="light" size="sm">Ver menú del local</Button>
           </div>
         </div>
       </div>

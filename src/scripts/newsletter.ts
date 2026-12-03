@@ -10,6 +10,12 @@ document.querySelectorAll<HTMLFormElement>('[data-newsletter]').forEach((form) =
 
     // TODO: conectar con el proveedor de newsletter.
     form.reset();
-    if (status) status.textContent = '¡Listo! Te mandamos tu código del 10% por email.';
+    if (!status) return;
+    status.textContent = '¡Listo! Te mandamos tu código del 10% por email.';
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    status.animate(
+      reduced ? { opacity: [0, 1] } : { clipPath: ['inset(0 100% 0 0)', 'inset(0)'] },
+      { duration: reduced ? 150 : 400, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' },
+    );
   });
 });

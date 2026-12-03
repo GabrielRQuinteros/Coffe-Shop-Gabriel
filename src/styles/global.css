@@ -14,7 +14,9 @@
   --color-caramel: #c8894a;
   --color-caramel-light: #d89a5b;
   --color-caramel-dark: #b57a3e;
-  --color-placeholder: #8a7563;
+  --color-placeholder: #75604f;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 /* Contenedor de página: ancho máximo + padding lateral fluido */
@@ -27,26 +29,77 @@
 
 /* Padding vertical estándar de las secciones */
 @utility section-y {
-  padding-block: clamp(64px, 8vw, 112px);
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+/* Link de texto suelto (no dentro de un párrafo) */
+@utility text-link {
+  display: inline-block;
+  padding-block: 4px;
+  font-size: 16px;
+  text-decoration: underline 1px var(--color-caramel);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 150ms;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Foto del hero: al abrir la página, la luz entra desde la ventana (arriba a la derecha).
+   La máscara solo existe mientras dura la animación; la foto nunca queda oculta. */
+@utility light-in {
+  animation: light-in 800ms ease-out backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: light-fade 300ms ease-out backwards;
+  }
+}
+
+@keyframes light-in {
+  from,
+  to {
+    mask-image: linear-gradient(to bottom left, black 34%, rgb(0 0 0 / 0.3) 66%);
+    mask-size: 300% 300%;
+  }
+  from {
+    mask-position: 0% 100%;
+  }
+  to {
+    mask-position: 100% 0%;
+  }
+}
+
+@keyframes light-fade {
+  from {
+    opacity: 0.5;
+  }
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scrollbar-color: var(--color-roast) var(--color-cream);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
-    @apply bg-cream font-serif text-ink antialiased;
+    @apply bg-cream font-serif text-ink lining-nums antialiased;
+    caret-color: var(--color-caramel);
   }
   a {
     color: var(--color-roast);
     text-underline-offset: 3px;
   }
   a:hover {
-    color: var(--color-caramel);
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-caramel);
+    outline: 2px solid var(--color-roast);
     outline-offset: 2px;
+  }
+  :is(.bg-espresso, .bg-roast) :focus-visible {
+    outline-color: var(--color-caramel);
   }
   input::placeholder {
     color: var(--color-placeholder);

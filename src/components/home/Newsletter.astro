@@ -3,11 +3,11 @@ import Button from '../ui/Button.astro';
 ---
 
 <section class="bg-roast text-cream">
-  <div class="mx-auto max-w-[900px] px-[clamp(20px,4vw,48px)] py-[clamp(56px,7vw,88px)] text-center">
-    <h2 class="mt-0 mb-3 font-display text-[clamp(34px,4vw,50px)] leading-[1.05] font-normal">
+  <div class="mx-auto max-w-[900px] px-[clamp(20px,4vw,48px)] pt-[clamp(56px,7vw,88px)] pb-[clamp(24px,4vw,52px)] text-center">
+    <h2 class="mt-0 mb-3 font-display text-[clamp(34px,4vw,50px)] leading-[1.05] font-normal text-balance">
       10% off en tu primera compra
     </h2>
-    <p class="mt-0 mb-[30px] text-base text-sand">
+    <p class="mt-0 mb-7 text-base text-balance text-sand">
       Sumate al newsletter y enterate primero de los cafés nuevos y las tandas especiales.
     </p>
     <form data-newsletter class="mx-auto flex max-w-[520px] flex-wrap gap-2.5">
@@ -18,11 +18,11 @@ import Button from '../ui/Button.astro';
         autocomplete="email"
         placeholder="Tu email"
         aria-label="Tu email"
-        class="min-h-[50px] flex-[1_1_240px] rounded-md border border-sand/40 bg-cream px-[18px] font-serif text-[15px] text-ink"
+        class="min-h-[50px] flex-[1_1_240px] rounded-md border border-sand/40 bg-cream px-[18px] font-serif text-base text-ink"
       />
-      <Button type="submit" class="min-h-[50px] px-[26px] py-0">Quiero mi 10%</Button>
+      <Button type="submit" class="grow sm:grow-0">Quiero mi 10%</Button>
     </form>
-    <p data-newsletter-status role="status" class="mt-4 mb-0 min-h-[1.5em] text-sm text-sand"></p>
+    <p data-newsletter-status role="status" class="mx-auto mt-4 mb-0 min-h-[1.5em] w-fit text-sm text-sand"></p>
   </div>
 </section>
 

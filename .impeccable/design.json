@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:47:36.517Z",
+  "title": "Design System: Gabriel's Coffee",
+  "extensions": {
+    "colorMeta": {
+      "espresso": {
+        "role": "neutral",
+        "displayName": "Espresso Nocturno",
+        "canonical": "oklch(20.7% 0.006 56)",
+        "tonalRamp": [
+          "#131110",
+          "#2b2827",
+          "#444240",
+          "#666260",
+          "#898583",
+          "#adaaa8",
+          "#d0cdcb",
+          "#f1eeec"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Crema de Leche",
+        "canonical": "oklch(93.9% 0.023 75)",
+        "tonalRamp": [
+          "#15110b",
+          "#2d2820",
+          "#484138",
+          "#6b6256",
+          "#8e8578",
+          "#b2a99f",
+          "#d4cdc3",
+          "#f3eee6"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "oklch(96.4% 0.018 78)",
+        "tonalRamp": [
+          "#14110d",
+          "#2c2822",
+          "#47423a",
+          "#696259",
+          "#8c857b",
+          "#b0aaa1",
+          "#d2cdc5",
+          "#f2eee8"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Arena",
+        "canonical": "oklch(88.0% 0.047 80)",
+        "tonalRamp": [
+          "#181004",
+          "#312716",
+          "#4d402b",
+          "#716146",
+          "#948469",
+          "#b7a991",
+          "#d8ccb8",
+          "#f7eddc"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta Tostada",
+        "canonical": "oklch(24.5% 0.027 53)",
+        "tonalRamp": [
+          "#17100b",
+          "#302720",
+          "#4c3f38",
+          "#706056",
+          "#938278",
+          "#b6a89f",
+          "#d8cbc3",
+          "#f7ece6"
+        ]
+      },
+      "roast": {
+        "role": "secondary",
+        "displayName": "Tueste Medio",
+        "canonical": "oklch(38.3% 0.061 56)",
+        "tonalRamp": [
+          "#1d0d03",
+          "#392314",
+          "#573b28",
+          "#7d5b43",
+          "#a17e65",
+          "#c3a48e",
+          "#e3c8b5",
+          "#ffeada"
+        ]
+      },
+      "roast-muted": {
+        "role": "secondary",
+        "displayName": "Tueste Apagado",
+        "canonical": "oklch(47.8% 0.040 60)",
+        "tonalRamp": [
+          "#190f07",
+          "#33261b",
+          "#4f3f31",
+          "#745f4e",
+          "#978270",
+          "#baa797",
+          "#dbcabd",
+          "#faece1"
+        ]
+      },
+      "caramel": {
+        "role": "primary",
+        "displayName": "Caramelo Tostado",
+        "canonical": "oklch(68.1% 0.111 64)",
+        "tonalRamp": [
+          "#230900",
+          "#411f00",
+          "#623600",
+          "#8c5414",
+          "#b17840",
+          "#d19f71",
+          "#f0c59d",
+          "#ffe7c7"
+        ]
+      },
+      "caramel-light": {
+        "role": "primary",
+        "displayName": "Caramelo Claro",
+        "canonical": "oklch(73.3% 0.109 65)",
+        "tonalRamp": [
+          "#230900",
+          "#411f00",
+          "#613700",
+          "#8b5515",
+          "#af7940",
+          "#d0a071",
+          "#efc59e",
+          "#ffe7c7"
+        ]
+      },
+      "caramel-dark": {
+        "role": "primary",
+        "displayName": "Caramelo Oscuro",
+        "canonical": "oklch(62.9% 0.106 64)",
+        "tonalRamp": [
+          "#230900",
+          "#411f00",
+          "#613702",
+          "#8a551b",
+          "#af7943",
+          "#d0a074",
+          "#eec59f",
+          "#ffe7c8"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Grano Gris",
+        "canonical": "oklch(50.4% 0.036 62)",
+        "tonalRamp": [
+          "#181008",
+          "#32261c",
+          "#4e3f32",
+          "#725f4f",
+          "#968271",
+          "#b9a799",
+          "#dacbbe",
+          "#f9ece1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo el titular del hero."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titulares de sección (h2), con la segunda mitad en itálica."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombres de producto en tarjetas."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Precios, con cifras tabulares, en tueste."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Texto de reseñas, en itálica."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Bajada del hero, máximo 30em."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Párrafos de sección."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadatos y títulos de columna del footer, 14px."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "color-shift",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "transition-colors de Tailwind: hover de links, botones y bordes."
+      },
+      {
+        "name": "card-lift",
+        "value": "translate 0 -3px, border-color; 200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover de la tarjeta de producto: se mueve la superficie, el article queda quieto."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "scroll-behavior: smooth",
+        "purpose": "Navegación por anclas, con scroll-margin-top de 80px."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "intrinsic",
+        "value": "auto-fit / minmax(min(100%, N), 1fr)",
+        "purpose": "Sin media queries: grillas con mínimos de 220, 250, 300, 340 y 420–440px."
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "El header pasa a una fila y la franja de beneficios a cuatro columnas."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La acción principal de cada bloque. Caramelo con texto espresso; se aclara en hover sobre oscuro.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Comprar café</a>",
+      "css": ".ds-btn-primary{display:inline-block;background:var(--color-caramel);color:var(--color-espresso);font-family:var(--font-serif, Lora, Georgia, serif);font-weight:600;font-size:16px;padding:15px 29px;border-radius:6px;text-decoration:none;transition:background-color .15s,color .15s}.ds-btn-primary:hover{background:var(--color-caramel-light);color:var(--color-espresso)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-caramel);outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button (dark band)",
+      "kind": "button",
+      "refersTo": "button-outline-dark",
+      "description": "Acción secundaria sobre bandas espresso.",
+      "html": "<div style=\"background:var(--color-espresso);padding:24px\"><a class=\"ds-btn-outline-dark\" href=\"#\">Visitar el local</a></div>",
+      "css": ".ds-btn-outline-dark{display:inline-block;border:1px solid color-mix(in srgb,var(--color-sand) 40%,transparent);color:var(--color-cream);font-family:var(--font-serif, Lora, Georgia, serif);font-size:16px;padding:14px 28px;border-radius:6px;text-decoration:none;transition:border-color .15s}.ds-btn-outline-dark:hover{border-color:var(--color-caramel);color:var(--color-cream)}.ds-btn-outline-dark:focus-visible{outline:2px solid var(--color-caramel);outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button (light band)",
+      "kind": "button",
+      "refersTo": "button-outline-light",
+      "description": "Acción secundaria sobre crema o papel; se rellena de arena en hover.",
+      "html": "<a class=\"ds-btn-outline-light\" href=\"#\">Ver menú del local</a>",
+      "css": ".ds-btn-outline-light{display:inline-block;border:1px solid var(--color-roast);color:var(--color-roast);font-family:var(--font-serif, Lora, Georgia, serif);font-size:14px;padding:12px 20px;border-radius:6px;text-decoration:none;transition:background-color .15s,color .15s}.ds-btn-outline-light:hover{background:var(--color-sand);color:var(--color-ink)}.ds-btn-outline-light:focus-visible{outline:2px solid var(--color-roast);outline-offset:2px}"
+    },
+    {
+      "name": "Newsletter Email Field",
+      "kind": "input",
+      "refersTo": "input-email",
+      "description": "Campo de email crema sobre la banda tueste, con el botón primario en la misma fila.",
+      "html": "<form class=\"ds-news\"><input class=\"ds-input-email\" type=\"email\" placeholder=\"Tu email\" aria-label=\"Tu email\"><button class=\"ds-news-btn\" type=\"submit\">Quiero mi 10%</button></form>",
+      "css": ".ds-news{display:flex;flex-wrap:wrap;gap:10px;background:var(--color-roast);padding:24px;max-width:560px}.ds-input-email{flex:1 1 240px;min-height:50px;padding:0 18px;border:1px solid color-mix(in srgb,var(--color-sand) 40%,transparent);border-radius:6px;background:var(--color-cream);color:var(--color-ink);font-family:var(--font-serif, Lora, Georgia, serif);font-size:16px}.ds-input-email::placeholder{color:var(--color-placeholder)}.ds-input-email:focus-visible{outline:2px solid var(--color-caramel);outline-offset:2px}.ds-news-btn{min-height:50px;padding:0 26px;border:0;border-radius:6px;background:var(--color-caramel);color:var(--color-espresso);font-family:var(--font-serif, Lora, Georgia, serif);font-weight:600;font-size:16px;cursor:pointer}.ds-news-btn:hover{background:var(--color-caramel-light)}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-header",
+      "description": "Banda espresso sticky: logo sello, links crema que pasan a caramelo, carrito en píldora.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-logo\"><span class=\"ds-nav-seal\">G</span>Gabriel's</span><nav class=\"ds-nav-links\"><a href=\"#\">Tienda</a><a href=\"#\">Suscripción</a><a href=\"#\">El local</a><a href=\"#\">Nosotros</a></nav><button class=\"ds-nav-cart\" type=\"button\" aria-label=\"Carrito\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg><span class=\"ds-nav-count\">2</span></button></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:28px;padding:14px 24px;background:var(--color-espresso);color:var(--color-cream);border-bottom:1px solid color-mix(in srgb,var(--color-sand) 14%,transparent);font-family:var(--font-serif, Lora, Georgia, serif)}.ds-nav-logo{display:flex;align-items:center;gap:12px;font-family:var(--font-display, \"Cormorant Garamond\", Georgia, serif);font-style:italic;font-weight:500;font-size:27px}.ds-nav-seal{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid var(--color-caramel);border-radius:9999px;color:var(--color-caramel);font-size:27px}.ds-nav-links{margin-left:auto;display:flex;gap:26px;font-size:14px}.ds-nav-links a{color:var(--color-cream);text-decoration:none;transition:color .15s}.ds-nav-links a:hover{color:var(--color-caramel)}.ds-nav-cart{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 12px;border:1px solid color-mix(in srgb,var(--color-sand) 25%,transparent);border-radius:9999px;background:transparent;color:var(--color-cream);cursor:pointer;transition:border-color .15s}.ds-nav-cart:hover{border-color:var(--color-caramel)}.ds-nav-cart:focus-visible{outline:2px solid var(--color-caramel);outline-offset:2px}.ds-nav-count{display:grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:9999px;background:var(--color-caramel);color:var(--color-espresso);font-size:11.5px;font-weight:600}"
+    },
+    {
+      "name": "Product Badge",
+      "kind": "chip",
+      "refersTo": "badge-product",
+      "description": "Badge espresso sobre la foto del producto.",
+      "html": "<span class=\"ds-badge\">Más vendido</span>",
+      "css": ".ds-badge{font-family:var(--font-serif, Lora, Georgia, serif);background:var(--color-espresso);color:var(--color-sand);border-radius:9999px;padding:5px 10px;font-size:12px;letter-spacing:.08em}"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "card-product",
+      "description": "Tarjeta papel con borde arena; sube 3px y el borde pasa a caramelo en hover.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-photo\">Foto: paquete Huila</div><div class=\"ds-card-body\"><h3 class=\"ds-card-title\">Colombia Huila</h3><p class=\"ds-card-notes\">Notas de caramelo y frutos rojos</p><div class=\"ds-card-meta\"><span>Tueste medio</span><div class=\"ds-card-int\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></div></div><div class=\"ds-card-foot\"><div><p class=\"ds-card-price\">$ 14.500</p><p class=\"ds-card-weight\">250 g</p></div><button class=\"ds-card-btn\" type=\"button\">Agregar</button></div></div></article>",
+      "css": ".ds-card{display:flex;flex-direction:column;max-width:280px;padding:10px;background:var(--color-paper);border:1px solid var(--color-sand);border-radius:10px;color:var(--color-ink);font-family:var(--font-serif, Lora, Georgia, serif);transition:border-color .2s,transform .2s}.ds-card:hover{transform:translateY(-3px);border-color:var(--color-caramel)}.ds-card-photo{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;background:repeating-linear-gradient(135deg,rgba(92,58,33,.08) 0 12px,rgba(92,58,33,.03) 12px 24px);color:var(--color-placeholder);font-size:14px;font-style:italic}.ds-card-body{display:flex;flex-direction:column;padding:18px 10px 10px}.ds-card-meta{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:14px;color:var(--color-roast-muted)}.ds-card-title{margin:8px 0 0;font-family:var(--font-display, \"Cormorant Garamond\", Georgia, serif);font-size:28px;font-weight:500;line-height:1.05}.ds-card-notes{margin:8px 0 0;font-size:14px;font-style:italic;color:var(--color-roast)}.ds-card-int{display:flex;gap:4px;}.ds-card-int i{width:18px;height:4px;border-radius:4px;background:var(--color-sand)}.ds-card-int i.on{background:var(--color-roast)}.ds-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:22px}.ds-card-price{margin:0;font-family:var(--font-display, \"Cormorant Garamond\", Georgia, serif);font-size:28px;font-weight:600;line-height:1;color:var(--color-roast);font-variant-numeric:tabular-nums}.ds-card-weight{margin:3px 0 0;font-size:12px;color:var(--color-roast-muted)}.ds-card-btn{padding:11px 18px;border:0;border-radius:6px;background:var(--color-caramel);color:var(--color-espresso);font-family:var(--font-serif, Lora, Georgia, serif);font-weight:600;font-size:14px;cursor:pointer;transition:background-color .15s}.ds-card-btn:hover{background:var(--color-caramel-dark)}.ds-card-btn:focus-visible{outline:2px solid var(--color-caramel);outline-offset:2px}"
+    },
+    {
+      "name": "Photo Frame",
+      "kind": "custom",
+      "refersTo": "photo-frame",
+      "description": "El passe-partout de papel: borde arena, 8px de inset, foto con esquinas de 6px. Firma del sistema.",
+      "html": "<figure class=\"ds-frame\"><div class=\"ds-frame-photo\">Manos sosteniendo una taza de café</div></figure>",
+      "css": ".ds-frame{margin:0;max-width:360px;aspect-ratio:5/4;padding:8px;background:var(--color-paper);border:1px solid var(--color-sand);border-radius:10px}.ds-frame-photo{height:100%;display:grid;place-items:center;padding:24px;text-align:center;border-radius:6px;background:repeating-linear-gradient(135deg,rgba(92,58,33,.08) 0 12px,rgba(92,58,33,.03) 12px 24px);color:var(--color-placeholder);font-family:var(--font-serif, Lora, Georgia, serif);font-size:14px;font-style:italic}"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Titular Cormorant con la segunda mitad en itálica, sin eyebrow.",
+      "html": "<h2 class=\"ds-h2\">Del origen a la taza, <em>a dos cuadras de tu casa</em></h2>",
+      "css": ".ds-h2{color:var(--color-ink);margin:0;font-family:var(--font-display, \"Cormorant Garamond\", Georgia, serif);font-weight:400;font-size:clamp(36px,4.5vw,56px);line-height:1;letter-spacing:-.015em;text-wrap:balance}.ds-h2 em{display:inline-block}"
+    },
+    {
+      "name": "Subscription Plan Option",
+      "kind": "custom",
+      "refersTo": "plan-option",
+      "description": "Radio en forma de tarjeta sobre espresso; seleccionada con borde caramelo y velo caramelo al 10%.",
+      "html": "<fieldset class=\"ds-plans\"><label class=\"ds-plan\"><input type=\"radio\" name=\"f\" checked><span class=\"ds-plan-days\">15 días</span><span class=\"ds-plan-desc\">Para los que toman todos los días</span></label><label class=\"ds-plan\"><input type=\"radio\" name=\"f\"><span class=\"ds-plan-days\">30 días</span><span class=\"ds-plan-desc\">Un paquete por mes</span></label></fieldset>",
+      "css": ".ds-plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:24px;border:0;background:var(--color-espresso);font-family:var(--font-serif, Lora, Georgia, serif)}.ds-plan{cursor:pointer;padding:18px;border:1px solid color-mix(in srgb,var(--color-sand) 25%,transparent);border-radius:8px;color:var(--color-cream);transition:border-color .15s}.ds-plan:hover{border-color:color-mix(in srgb,var(--color-caramel) 70%,transparent)}.ds-plan input{position:absolute;opacity:0;pointer-events:none}.ds-plan:has(input:checked){border-color:var(--color-caramel);background:color-mix(in srgb,var(--color-caramel) 10%,transparent)}.ds-plan:has(input:focus-visible){outline:2px solid var(--color-caramel)}.ds-plan-days{display:block;font-family:var(--font-display, \"Cormorant Garamond\", Georgia, serif);font-size:40px;line-height:1}.ds-plan-desc{display:block;margin-top:6px;font-size:14px;color:var(--color-sand)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La tostaduría de barrio",
+    "overview": "Una tostaduría chica de barrio a la hora en que se apaga la máquina: paredes color espresso, papel crema sobre el mostrador, una luz caramelo que marca lo importante. El sistema es cálido, sereno y artesanal. El oficio se nota en la contención, no en el adorno: tipografía serif con itálicas que suavizan cada titular, fotos enmarcadas como en un passe-partout de papel y un único color de acento que señala la acción.\n\nLa página respira en bandas. Bandas oscuras (espresso, tueste) alternan con bandas claras (crema, papel) y esa alternancia hace todo el trabajo de profundidad y de ritmo; no hay sombras, gradientes decorativos ni tarjetas flotando. La densidad es baja: secciones con mucho aire vertical, grillas de tres o cuatro columnas que se apilan solas en mobile, textos cortos en voseo.\n\nEl sitio tiene que parecer un negocio de barrio creíble y bien resuelto, no una marca de café online genérica. Lo que lo distingue es lo táctil y lo local (papel, tueste, fecha, dirección), no un efecto visual.",
+    "keyCharacteristics": [
+      "Paleta de café real: espresso, crema, arena, tueste y un solo acento caramelo.",
+      "Cormorant Garamond para todo lo que se lee como titular o precio; Lora para el cuerpo.",
+      "Itálica como gesto de voz: la segunda mitad de cada titular va en itálica.",
+      "Plano y tonal: profundidad por bandas alternadas y marcos de papel, nunca por sombras.",
+      "Esquinas apenas suavizadas (6px en controles, 10px en marcos).",
+      "Titulares solos: sin eyebrow ni etiqueta encima."
+    ],
+    "rules": [
+      {
+        "name": "The Una Sola Luz Rule",
+        "body": "El caramelo es la única luz de la página. Se usa para la acción principal, el foco y pequeños acentos (estrellas, subrayados). Si en una pantalla hay dos bloques grandes de caramelo compitiendo, uno sobra.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sin Negro ni Blanco Rule",
+        "body": "No existen `#000` ni `#fff` en el sistema. Lo más oscuro es espresso y lo más claro es papel.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bandas Rule",
+        "body": "Cada sección es una banda de un solo fondo (espresso, roast, cream o paper). Las bandas oscuras y claras se alternan; dos bandas oscuras seguidas se separan con un fondo de distinto tono (espresso vs. roast).",
+        "section": "colors"
+      },
+      {
+        "name": "The Segunda Mitad en Itálica Rule",
+        "body": "Los titulares de display y de sección se escriben en dos tiempos y el segundo va en `<em>`: \"El placer de tomarte *un buen café*\". Sobre bandas oscuras esa itálica se pinta en arena.",
+        "section": "typography"
+      },
+      {
+        "name": "The Titular Solo Rule",
+        "body": "Los titulares no llevan eyebrow, etiqueta ni número encima. Si la etiqueta dice algo útil, va en el titular o en el párrafo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plano y Enmarcado Rule",
+        "body": "Las superficies no flotan. Si algo necesita separarse del fondo, se enmarca (borde arena + inset de papel) o cambia de tono; nunca se le agrega sombra.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Movimiento Mínimo Rule",
+        "body": "Se mueve la luz, no las cosas. El único momento autoral es la foto del hero, que se ilumina desde su ventana al abrir la página (800ms, una vez). Las confirmaciones se revelan de izquierda a derecha: \"Agregar\" se tuesta de caramelo a tueste y el borde del carrito se enciende. Los únicos desplazamientos son el hover de la tarjeta de producto (sube 3px, borde caramelo, 200ms) y el contador que se abre en el carrito con el primer producto. El resto de los estados son cambios de color con `transition-colors`. Sin apariciones al hacer scroll.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do alternar bandas oscuras (espresso, roast) y claras (cream, paper) para separar secciones.",
+      "Do poner el texto espresso sobre el caramelo y el crema o arena sobre espresso.",
+      "Do enmarcar toda foto de contenido con el marco de papel (borde arena, 8px de inset, 10px / 6px de esquinas).",
+      "Do escribir los titulares en dos tiempos con la segunda mitad en itálica.",
+      "Do usar grillas intrínsecas `auto-fit / minmax(min(100%, N), 1fr)` antes que media queries.",
+      "Do usar Cormorant para titulares, nombres de producto, precios y citas, y Lora para todo lo demás.",
+      "Do mantener un solo botón primario caramelo por bloque; las acciones secundarias van en outline."
+    ],
+    "donts": [
+      "Don't usar `box-shadow`, sombras de texto ni gradientes decorativos (las únicas excepciones son el velo del hero de fondo completo y el rayado de las fotos pendientes).",
+      "Don't usar `#000`, `#fff` ni grises fríos: todos los neutros son cálidos.",
+      "Don't introducir un segundo color de acento ni usar el caramelo como fondo de una banda entera.",
+      "Don't sumar fuentes sans-serif o monoespaciadas.",
+      "Don't redondear más allá de 12px salvo en píldoras totalmente redondas.",
+      "Don't poner eyebrows sobre los titulares, filos de color en un lado de una caja ni flechas de texto (→) en los links.",
+      "Don't poner texto blanco sobre caramelo."
+    ]
+  }
+}

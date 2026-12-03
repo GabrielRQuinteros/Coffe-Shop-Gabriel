@@ -1,23 +1,17 @@
 ---
-import type { Tone } from '../../types';
-
 interface Props {
-  eyebrow: string;
-  tone?: Tone;
-  align?: 'left' | 'center';
   class?: string;
 }
 
-const { eyebrow, tone = 'light', align = 'left', class: className } = Astro.props;
+const { class: className } = Astro.props;
 ---
 
-<div class:list={[align === 'center' && 'text-center', className]}>
-  <p class:list={['mb-3 text-xs tracking-[0.28em]', tone === 'dark' ? 'text-caramel' : 'text-roast']}>
-    {eyebrow}
-  </p>
-  <h2
-    class="m-0 font-display text-[clamp(36px,4.5vw,56px)] leading-none font-normal tracking-[-0.015em] text-balance"
-  >
-    <slot />
-  </h2>
-</div>
+{/* La itálica va en inline-block para que no se corte a mitad de frase. */}
+<h2
+  class:list={[
+    'font-display text-[clamp(36px,4.5vw,56px)] leading-none font-normal tracking-[-0.015em] text-balance [&_em]:inline-block',
+    className,
+  ]}
+>
+  <slot />
+</h2>
